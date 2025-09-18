@@ -19,7 +19,7 @@ public class Patient {
 
     @NotBlank(message = "Medical record number is required")
     @Column(name = "medical_record_number", nullable = false, unique = true)
-    private int medicalRecordNumber;
+    private String medicalRecordNumber;
 
     @NotNull(message = "Admission date is required")
     @Column(name = "admission_date", nullable = false)
@@ -33,7 +33,7 @@ public class Patient {
 
    
 
-    public Patient(String name, int medicalRecordNumber, String condition){
+    public Patient(String name, String medicalRecordNumber, String condition){
         this.name = name;
         this.medicalRecordNumber = medicalRecordNumber;
         this.admissionDate = LocalDateTime.now();
@@ -66,13 +66,13 @@ public class Patient {
 
 
 
-    public int getMedicalRecordNumber() {
+    public String getMedicalRecordNumber() {
         return medicalRecordNumber;
     }
 
 
 
-    public void setMedicalRecordNumber(int medicalRecordNumber) {
+    public void setMedicalRecordNumber(String medicalRecordNumber) {
         this.medicalRecordNumber = medicalRecordNumber;
     }
 
