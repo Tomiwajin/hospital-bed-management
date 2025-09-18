@@ -20,16 +20,17 @@ public class Bed {
     @Column(name = "department", nullable = false)
     private String department;
 
-    @NotBlank(message = "floor is required")
+    @NotNull(message = "floor is required")
     @Column(name = "floor", nullable = false)
     private Integer floor;
 
-    @NotBlank(message = "Bed status is required")
-    @Column(name = "Bed status", nullable = false)
+    @NotNull(message = "Bed status is required")
+    @Column(name = "bed_status", nullable = false)
+    @Enumerated(EnumType.STRING)
     private BedStatus status;
 
     @NotNull(message = "Last Update is required")
-    @Column(name = "Last Update", nullable = false)
+    @Column(name = "last_update", nullable = false)
     private LocalDateTime lastUpdate;
 
     public Bed(String bedNumber,String department,Integer floor,BedStatus status){
