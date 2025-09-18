@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "beds")
 public class Bed {
@@ -33,11 +34,16 @@ public class Bed {
     @Column(name = "last_update", nullable = false)
     private LocalDateTime lastUpdate;
 
-    public Bed(String bedNumber,String department,Integer floor,BedStatus status){
+    // Default Constructor
+    public Bed() {
+    }
+
+    public Bed(String bedNumber, String department, Integer floor) {
         this.bedNumber = bedNumber;
         this.department = department;
         this.floor = floor;
-        this.status = status;
+        this.status = BedStatus.AVAILABLE;
+        this.lastUpdate = LocalDateTime.now();
     }
 
     public Long getId() {
@@ -78,6 +84,7 @@ public class Bed {
 
     public void setStatus(BedStatus status) {
         this.status = status;
+        this.lastUpdate = LocalDateTime.now();
     }
 
     public LocalDateTime getLastUpdate() {
@@ -88,8 +95,42 @@ public class Bed {
         this.lastUpdate = lastUpdate;
     }
 
-    public boolean isAvailable(){
-        return this.status == BedStatus.AVAILABLE;
+    public boolean isAvailable() {
+        return status == BedStatus.AVAILABLE;
     }
 
+    public boolean isOccupied() {
+        return status == BedStatus.OCCUPIED;
+    }
+
+    public boolean isInMaintenance() {
+        return status == BedStatus.MAINTENANCE;
+    }
+
+    // Set bed as occupied
+    public void occupy() {
+        setStatus(BedStatus.OCCUPIED);
+    }
+
+    // Set bed as available
+    public void release() {
+        setStatus(BedStatus.AVAILABLE);
+    }
+
+    // Set bed for maintenance
+    public void setMaintenance() {
+        setStatus(BedStatus.MAINTENANCE);
+    }
+
+    @Override
+    public String toString() {
+        return "Bed{" +
+                "id=" + id +
+                ", bedNumber='" + bedNumber + '\'' +
+                ", department='" + department + '\'' +
+                ", floor=" + floor +
+                ", status=" + status +
+                ", lastUpdated=" + lastUpdate +
+                '}';
+    }
 }
