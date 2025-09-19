@@ -60,6 +60,7 @@ public class Bed {
 
     public void setBedNumber(String bedNumber) {
         this.bedNumber = bedNumber;
+        this.lastUpdate = LocalDateTime.now();
     }
 
     public String getDepartment() {
@@ -68,6 +69,7 @@ public class Bed {
 
     public void setDepartment(String department) {
         this.department = department;
+        this.lastUpdate = LocalDateTime.now();
     }
 
     public Integer getFloor() {
@@ -76,6 +78,7 @@ public class Bed {
 
     public void setFloor(Integer floor) {
         this.floor = floor;
+        this.lastUpdate = LocalDateTime.now();
     }
 
     public BedStatus getStatus() {
