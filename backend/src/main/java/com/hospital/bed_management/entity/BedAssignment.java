@@ -28,14 +28,14 @@ public class BedAssignment {
     @Column(name = "assignment_date", nullable = false)
     private LocalDateTime assignmentDate;
 
-    @Column(name = "discharge_date", nullable = false)
+    @Column(name = "discharge_date", nullable = true)
     private LocalDateTime dischargeDate;
 
     @NotBlank(message = "Assigned by is required")
     @Column(name = "assigned_by", nullable = false)
     private String assignedBy;
 
-    @Column(name = "discharged_by", nullable = false)
+    @Column(name = "discharged_by", nullable = true)
     private String dischargedBy;
 
     // Default Constructor

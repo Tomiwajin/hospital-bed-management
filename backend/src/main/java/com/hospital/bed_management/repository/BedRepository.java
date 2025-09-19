@@ -17,7 +17,7 @@ public interface BedRepository extends JpaRepository<Bed, Long> {
 
     public List<Bed> findByStatus(BedStatus status);
 
-    public List<Bed> findByLastUpdated(LocalDateTime update);
+    public List<Bed> findByLastUpdate(LocalDateTime update);
 
     public List<Bed> findByDepartmentAndStatus(String departmant, BedStatus status);
 

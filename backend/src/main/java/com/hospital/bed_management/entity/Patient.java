@@ -82,6 +82,13 @@ public class Patient {
         this.condition = condition;
     }
 
+    @PrePersist
+    protected void onCreate() {
+        if (admissionDate == null) {
+            admissionDate = LocalDateTime.now();
+        }
+    }
+
     @Override
     public String toString() {
         return "Patient{" +

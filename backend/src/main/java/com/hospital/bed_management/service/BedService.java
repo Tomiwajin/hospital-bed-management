@@ -53,8 +53,8 @@ public class BedService {
         return bedRepository.findByDepartmentAndStatus(department, BedStatus.AVAILABLE);
     }
 
-    public List<Bed> getByLastUpdated(LocalDateTime update) {
-        return bedRepository.findByLastUpdated(update);
+    public List<Bed> getByLastUpdate(LocalDateTime update) {
+        return bedRepository.findByLastUpdate(update);
     }
 
     public Bed addBed(Bed bed) {

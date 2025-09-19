@@ -23,4 +23,6 @@ public interface BedAssignmentRepository extends JpaRepository<BedAssignment, Lo
 
     public List<BedAssignment> findByDischargeDateIsNull();
 
+    public List<BedAssignment> findByDischargeDateIsNotNull();
+
 }

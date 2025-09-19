@@ -133,7 +133,7 @@ public class Bed {
                 ", department='" + department + '\'' +
                 ", floor=" + floor +
                 ", status=" + status +
-                ", lastUpdated=" + lastUpdate +
+                ", lastUpdate=" + lastUpdate +
                 '}';
     }
 }
