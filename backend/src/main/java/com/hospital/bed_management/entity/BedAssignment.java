@@ -35,6 +35,9 @@ public class BedAssignment {
     @Column(name = "assigned_by", nullable = false)
     private String assignedBy;
 
+    @Column(name = "discharged_by", nullable = false)
+    private String dischargedBy;
+
     // Default Constructor
     public BedAssignment() {
     }
@@ -93,6 +96,14 @@ public class BedAssignment {
 
     public void setAssignedBy(String assignedBy) {
         this.assignedBy = assignedBy;
+    }
+
+    public String getDischargedBy() {
+        return dischargedBy;
+    }
+
+    public void setDischargedBy(String dischargedBy) {
+        this.dischargedBy = dischargedBy;
     }
 
     // Patient Still Admiited
